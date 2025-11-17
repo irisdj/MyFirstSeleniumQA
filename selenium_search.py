@@ -5,11 +5,10 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 import time
 
-# --- Configuration ---
-# Use your repository's full path
+
 REPO_URL = "https://github.com/irisdj/MyFirstSeleniumQA"
 EXPECTED_TITLE_PART = "irisdj/MyFirstSeleniumQA"
-# ---------------------
+
 
 try:
     # 1. Initialize Driver
@@ -26,21 +25,21 @@ try:
     actual_title = driver.title
     if EXPECTED_TITLE_PART in actual_title:
         print(
-            f"\n✅ QA PASS (Title): The page title contains '{EXPECTED_TITLE_PART}'.")
+            f"\nThe test passed! (Title): The page title contains '{EXPECTED_TITLE_PART}'.")
     else:
         print(
-            f"\n❌ QA FAIL (Title): Expected '{EXPECTED_TITLE_PART}' not found in title: {actual_title}")
+            f"\nThe test failed! (Title): Expected '{EXPECTED_TITLE_PART}' not found in title: {actual_title}")
 
-    # 4. Verification 2: Check for a Key Element (The QA Part)
+    # 4. Verification 2: Check for a Key Element
     # We will verify the main repository header element is present.
     # The XPath targets the repository name displayed on the page.
     repo_header_xpath = "//a[@data-pjax='#repo-content-pjax-container']/strong[text()='MyFirstSeleniumQA']"
     repo_header = driver.find_element(By.XPATH, repo_header_xpath)
 
     if repo_header.is_displayed():
-        print("✅ QA PASS (Element): The repository name header is visible on the page.")
+        print("Test passed! (Element): The repository name header is visible on the page.")
     else:
-        print("❌ QA FAIL (Element): The repository name header was not visible.")
+        print("Test failed! (Element): The repository name header was not visible.")
 
 except Exception as e:
     print(f"\nAn error occurred during execution: {e}")
